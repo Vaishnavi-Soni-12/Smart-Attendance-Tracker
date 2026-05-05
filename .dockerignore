@@ -1,0 +1,26 @@
+.git
+.gitignore
+.dockerignore
+__pycache__/
+*.py[cod]
+venv/
+.env
+.gemini/
+.vscode/
+.idea/
+data/
+attendance.db
+backend/attendance.db
+*.db-journal
+VS DOCS/
+face_recognition/
+*.docx
+*.tmp
+~$*.docx
+~WRL*.tmp
+README.md
+HOW_TO_RUN.txt
+generate_*.py
+extract_docx.py
+update_docx.py
+check_images.py

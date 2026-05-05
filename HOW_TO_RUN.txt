@@ -1,0 +1,62 @@
+=================================================
+  SMART ATTENDANCE SYSTEM - HOW TO RUN GUIDE
+=================================================
+
+This project is divided into a Python backend and a lightweight Vanilla JS/HTML frontend.
+It requires NO heavy machine learning frameworks, just Python and OpenCV.
+
+PREREQUISITES:
+--------------
+1. Python 3.9+ installed on your system.
+2. Ensure you have the required dependencies installed. You can install them by running:
+   pip install fastapi uvicorn opencv-python
+
+STARTING THE SYSTEM:
+--------------------
+STEP 1: Start the Backend Server
+1. Open a new Command Prompt or Terminal.
+2. Navigate to the project directory:
+   cd "C:\Users\zians\Downloads\SEAI VS"
+3. Run the FastAPI server using Uvicorn:
+   uvicorn backend.main:app --reload
+
+   (You should see output indicating the server is running on http://127.0.0.1:8000)
+
+STEP 2: Open the Frontend Dashboard
+1. Open http://127.0.0.1:8000 in your browser.
+2. Click "Start Monitoring" to open the dashboard.
+
+STEP 3: Begin Tracking
+1. On the Dashboard page, click the green "Start Detection" button.
+2. Your webcam light will turn on, and the live video feed will appear on the left panel.
+3. Step in front of the camera and wait 3 seconds to be logged.
+
+EXPLORING THE NOVEL FEATURES:
+-----------------------------
+1. ZONAL DISTRIBUTION: 
+   - Move close to the camera, and the "Front" metric will increase.
+   - Step far back, and the "Back" metric will increase.
+2. KINETIC RESTLESSNESS:
+   - Sit perfectly still, and the restlessness score will drop below 2.0 (Green).
+   - Shake your head or fidget rapidly side-to-side, and watch the score spike above 5.0 (Red).
+3. ATTENDANCE LOG:
+   - Your entry and exit from the camera zone will be perfectly logged in the table on the right.
+
+STOPPING THE SYSTEM:
+--------------------
+1. Click the red "Stop Detection" button on the Dashboard. Your webcam will instantly turn off.
+2. Go back to your terminal running Uvicorn and press `CTRL + C` to shut down the Python backend.
+
+DOCKER:
+-------
+Build and run the public container locally:
+
+   docker compose up --build
+
+The app will be available at http://127.0.0.1:8000.
+
+On Linux, uncomment the /dev/video0 device mapping in docker-compose.yml if webcam access is needed.
+
+DATABASE RESET (Optional):
+--------------------------
+The SQLite database automatically tracks all logs. Local runs store data in data/attendance.db. Docker Compose stores data in the attendance-data Docker volume. Delete that file or volume only when you need a fresh demonstration.

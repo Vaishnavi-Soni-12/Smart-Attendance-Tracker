@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <header class="dashboard-header glass-card">
+            <h2>Smart Attendance Dashboard</h2>
+            <div class="controls">
+                <button id="start-detection-btn" class="btn-success">Start Detection</button>
+                <button id="stop-detection-btn" class="btn-danger">Stop Detection</button>
+            </div>
+        </header>
+
+        <!-- NOVEL METRICS STRIP -->
+        <div class="metrics-strip">
+            <div class="metric-card glass-card">
+                <h4>👥 Current Occupancy</h4>
+                <div class="metric-value" id="val-occupancy">0</div>
+            </div>
+            <div class="metric-card glass-card">
+                <h4>📝 Total Logged</h4>
+                <div class="metric-value" id="val-total">0</div>
+            </div>
+            <div class="metric-card glass-card">
+                <h4>🧠 Class Focus</h4>
+                <div class="metric-value" id="val-engagement">0%</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-engagement" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="metric-card glass-card">
+                <h4>📍 Zonal Distribution</h4>
+                <div class="zonal-stats">
+                    <span class="badge front">Front: <b id="val-zone-front">0</b></span>
+                    <span class="badge mid">Mid: <b id="val-zone-mid">0</b></span>
+                    <span class="badge back">Back: <b id="val-zone-back">0</b></span>
+                </div>
+            </div>
+            <div class="metric-card glass-card">
+                <h4>⚡ Kinetic Restlessness</h4>
+                <div class="metric-value" id="val-restlessness">0.0</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-restlessness" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <main class="dashboard-main">
+            <!-- LEFT SIDE -->
+            <div class="left-panel glass-card">
+                <h3>Live Camera Feed</h3>
+                <div class="video-container">
+                    <img id="video-feed" src="" alt="Video Feed Offline">
+                    <div id="detection-zone-overlay"></div>
+                </div>
+                <div class="status-container">
+                    <span id="current-status" class="status-badge status-offline">System Offline</span>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-panel glass-card">
+                <h3>Attendance Log</h3>
+                <div class="table-container">
+                    <table id="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Student ID</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-body">
+                            <!-- Logs will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

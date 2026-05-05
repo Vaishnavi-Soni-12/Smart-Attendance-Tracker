@@ -1,0 +1,19 @@
+services:
+  attendance-tracker:
+    build: .
+    image: vaishnavisoni12/smart-attendance-tracker:latest
+    container_name: smart-attendance-tracker
+    ports:
+      - "8000:8000"
+    environment:
+      - ATTENDANCE_DB_PATH=/app/data/attendance.db
+    volumes:
+      - attendance-data:/app/data
+    restart: unless-stopped
+
+    # Linux webcam access, if available:
+    # devices:
+    #   - "/dev/video0:/dev/video0"
+
+volumes:
+  attendance-data:

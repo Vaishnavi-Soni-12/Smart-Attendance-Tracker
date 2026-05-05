@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Runtime data
+data/
+attendance.db
+backend/attendance.db
+*.db-journal
+
+# Local vendored/reference checkout
+face_recognition/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Local Gemini context
+.gemini/
+
+# Documentation source (if needed to keep repo small)
+# VS DOCS/
+
+# Office temporary files
+~$*.docx
+~WRL*.tmp
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
